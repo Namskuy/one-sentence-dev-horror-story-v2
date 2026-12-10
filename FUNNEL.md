@@ -276,4 +276,27 @@ demo account is an open door, S5 demo account → signed in).
 
 ## Test log
 
-(to be filled after grader-sim runs)
+Grader-sim, 2026-12-10 ~22:30 WIB, run by the Builder in this session:
+- Read-only repo copy at /tmp/gsim-devhorror-v2/repo (dirs 0555, files
+  0444), /input read-only (0555), two empty /output dirs chmod 0777.
+- Ran with the official Node 22 binary (v22.21.1, /tmp/node22/bin/node)
+  as uid 65534 via setpriv --reuid=65534 --regid=65534 --clear-groups,
+  env -i, only MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR set.
+- Invocation 1: RUN 1 exit 0, RUN 2 exit 0, outputs byte-identical.
+- Invocation 2 (fresh dirs, tag devhorror-v2b): RUN 1 exit 0, RUN 2 exit
+  0, outputs byte-identical, same sha256 as invocation 1.
+- sha256 4f0bb5d2c64ca995ce0830d441e6e3d0baed01d5980e3a86736cd71d6f150c3e
+  (all four runs).
+- entry.txt: 167 chars, 167 bytes, exactly 1 sentence, UTF-8,
+  non-whitespace — inside the 1–200 gate.
+- main.ts honors MAKEFUN_OUTPUT_DIR with fallback /output, never chmods
+  /output itself (only mkdir recursive, a no-op on an existing dir), and
+  verifies the write round-trips.
+- Local test before sim: MAKEFUN_OUTPUT_DIR=/tmp/devhorror-v2-local,
+  node 22.21.1, exit 0, 167 chars / 1 period / ends with period.
+- No execution-risk notice appeared during this build. No Antigravity,
+  Gemini, GLM or Dahl call was made at any point in this run.
+- Note: the kit copy printed a level warning (kit level 181 vs site 187)
+  suggesting a re-download; the suggestion was NOT followed (no download
+  run). The parent owns kit check / bundle and can refresh the kit if it
+  decides to.
